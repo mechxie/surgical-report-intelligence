@@ -1,0 +1,66 @@
+surgical-report-intelligence/
+│
+├── data/
+│   ├── raw/                    # Synthetic operative reports (text files)
+│   ├── extracted/              # Structured JSON output from LLM
+│   └── evaluation/             # Ground truth + evaluation results
+│
+├── src/
+│   ├── data_generation/
+│   │   └── report_generator.py # step 1 — synthetic report generator
+│   │
+│   ├── extraction/
+│   │   └── extractor.py        # step 2 — LLM extraction pipeline
+│   │
+│   ├── evaluation/
+│   │   └── evaluator.py        # step 3 — evaluation framework
+│   │
+│   └── dashboard/
+│       └── app.py              # step 4 — Streamlit dashboard
+│
+├── prompts/
+│   └── extraction_prompt.txt   # LLM system prompt (versioned separately)
+│
+├── configs/
+│   └── config.yaml             # Model settings, paths, parameters
+│
+├── tests/
+│   └── test_extractor.py       # Basic unit tests
+│
+├── notebooks/
+│   └── exploration.ipynb       # EDA and prompt experimentation
+│
+├── requirements.txt
+├── README.md
+└── .env                        # API keys — never commit this
+
+
+
+
+
+┌─────────────────────────────────────────────────────────┐
+│                    Data Layer                           │
+│  Synthetic operative reports (TKR / THR / UKR)         │
+│  Generated with controlled clinical variation           │
+│  Ground truth labels for evaluation                     │
+└──────────────────────┬──────────────────────────────────┘
+                       ↓
+┌─────────────────────────────────────────────────────────┐
+│                 Extraction Pipeline                     │
+│  LLM: Llama 3.1 via Ollama (local, privacy-preserving) │
+│  Structured JSON output with confidence scores          │
+│  Schema validation and hallucination detection          │
+└──────────────────────┬──────────────────────────────────┘
+                       ↓
+┌─────────────────────────────────────────────────────────┐
+│               Evaluation Framework                      │
+│  Field-level accuracy (exact / numeric / semantic)      │
+│  Confidence calibration analysis                        │
+│  Hallucination detection with risk classification       │
+│  Breakdown by procedure type and report quality         │
+└──────────────────────┬──────────────────────────────────┘
+                       ↓
+┌─────────────────────────────────────────────────────────┐
+│                    Dashboard                            │
+│  Streamlit — Overview, Explorer, Evaluation, Monitor    │
+└─────────────────────────────────────────────────────────┘

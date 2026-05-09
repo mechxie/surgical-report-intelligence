@@ -1,0 +1,21 @@
+# Environment
+venv/
+.env
+
+# Data — do not commit generated data
+data/raw/
+data/extracted/
+data/evaluation/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# docs
+docs/

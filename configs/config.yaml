@@ -1,0 +1,22 @@
+# Surgical Report Assistant
+# Orthopaedic Surgery Configuration
+
+models:
+  local: "llama3.1"
+
+generation:
+  num_reports: 30
+  procedures:
+    - total_knee_replacement
+    - total_hip_replacement
+    - unicompartmental_knee_replacement
+  reports_per_procedure: 10
+
+paths:
+  raw_reports: "data/raw"
+  extracted: "data/extracted"
+  evaluation: "data/evaluation"
+
+extraction:
+  temperature: 0.0
+  max_tokens: 1500
